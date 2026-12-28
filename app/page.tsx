@@ -2,12 +2,7 @@ import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { Projects } from "@/components/Projects";
 import { Publications } from "@/components/Publications";
-import { appliedExperience, links, profile, research, researchExperience } from "@/lib/profile";
-
-// Newest first, mixing research and applied roles
-const [assistant, apprentice, ...earlierResearch] = researchExperience;
-const [practicum, ...earlierApplied] = appliedExperience;
-const experience = [assistant, practicum, apprentice, ...earlierApplied, ...earlierResearch];
+import { links, profile, research, writing } from "@/lib/profile";
 
 export default function HomePage() {
   const [opening, ...rest] = profile.intro;
@@ -20,7 +15,7 @@ export default function HomePage() {
             <p key={text}>{text}</p>
           ))}
           <p className="links">
-            <a href={`mailto:${profile.email}`}>Email</a>
+            <Link href="/cv/">CV</Link>
             {links.map((link) => (
               <a key={link.label} href={link.href}>
                 {link.label}
@@ -33,15 +28,17 @@ export default function HomePage() {
 
       <section className="block" id="research">
         <h2>Research</h2>
-        <ul className="list">
-          {research.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <p className="quiet">{item.status}</p>
-            </li>
-          ))}
-        </ul>
+        <div>
+          <p className="summary">{research.summary}</p>
+          <ul className="interests">
+            {research.interests.map((item) => (
+              <li key={item.name}>
+                <h3>{item.name}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="block" id="papers">
@@ -49,39 +46,23 @@ export default function HomePage() {
         <Publications />
       </section>
 
-      <section className="block" id="experience">
-        <h2>Experience</h2>
-        <ul className="list">
-          {experience.map((job) => (
-            <li className="dated" key={job.role + job.org}>
-              <div>
-                <h3>{job.role}</h3>
-                <p className="quiet">{job.org}</p>
-                <p>{job.short}</p>
-              </div>
-              <span className="quiet">{job.dates}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="block" id="projects">
         <h2>Projects</h2>
         <Projects />
       </section>
 
-      <section className="block" id="contact">
-        <h2>Contact</h2>
-        <div className="contact">
-          <p>Working on something similar, or have a question about a paper? Write to me.</p>
-          <a className="email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-          <p>
-            <Link href="/cv/">Read my full CV</Link>
-          </p>
-        </div>
+      <section className="block" id="writing">
+        <h2>Writing</h2>
+        <p className="summary">
+          {writing.text} <a href={writing.places[0].href}>{writing.places[0].label}</a> and{" "}
+          <a href={writing.places[1].href}>{writing.places[1].label}</a>.
+        </p>
       </section>
+
+      <footer className="foot">
+        Contact: <a href={`mailto:${profile.emails[0]}`}>{profile.emails[0]}</a> or{" "}
+        <a href={`mailto:${profile.emails[1]}`}>{profile.emails[1]}</a>
+      </footer>
     </main>
   );
 }

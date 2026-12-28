@@ -43,7 +43,11 @@ export default function CvPage() {
         <h1>{profile.name}</h1>
         <p>{profile.role}</p>
         <p className="links">
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          {profile.emails.map((email) => (
+            <a key={email} href={`mailto:${email}`}>
+              {email}
+            </a>
+          ))}
           {links.map((link) => (
             <a key={link.label} href={link.href}>
               {link.label}

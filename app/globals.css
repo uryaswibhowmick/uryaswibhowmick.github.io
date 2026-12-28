@@ -201,15 +201,27 @@ a:hover {
   color: #a3aab5;
 }
 
-.contact p:last-child {
-  margin-top: 20px;
+.summary {
+  max-width: 64ch;
 }
 
-.email {
-  display: inline-block;
-  margin-top: 16px;
-  font-size: clamp(20px, 3.4vw, 30px);
+.interests {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+  margin-top: 32px;
+}
+
+.interests h3 {
+  font-size: 17px;
   font-weight: 600;
+}
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  color: var(--quiet);
+  font-size: 14px;
 }
 
 /* CV */
@@ -258,6 +270,10 @@ a:hover {
     width: 180px;
     grid-row: 1;
   }
+  .interests {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
   .block {
     grid-template-columns: 1fr;
     padding: 32px 0;
@@ -304,7 +320,8 @@ a:hover {
   /* Browsers without scroll timelines simply show the content */
   @supports (animation-timeline: view()) {
     .block > h2,
-    .block > .contact,
+    .block .summary,
+    .interests > li,
     .block > .points,
     .list > li {
       animation: rise linear both;
