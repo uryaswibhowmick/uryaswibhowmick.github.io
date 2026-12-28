@@ -316,6 +316,9 @@ a:hover {
   .intro p:nth-of-type(3) {
     animation-delay: 0.36s;
   }
+  .intro p:nth-of-type(4) {
+    animation-delay: 0.48s;
+  }
   .photo {
     animation: unveil 1s 0.15s var(--ease) backwards;
   }
