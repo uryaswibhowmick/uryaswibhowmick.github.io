@@ -12,7 +12,7 @@ export const profile = {
 };
 
 export const links = [
-  { label: "GitHub", href: "https://github.com/uryaswibhowmick" },
+  { label: "GitHub", href: "https://github.com/bitsandbytes-21" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/uryaswi-bhowmick-4669a9226" },
 ];
 
