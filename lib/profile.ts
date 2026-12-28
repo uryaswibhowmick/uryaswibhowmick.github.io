@@ -7,7 +7,7 @@ export const profile = {
   intro: [
     "I study how language models decide what to trust, and what happens when they get it wrong.",
     "I’m a master’s student in computer science at Northeastern, where I work with Prof. Youna Jung on AI security and on AI-generated content that quietly steers people. Next, I want to look inside the models themselves, using interpretability to find out why they act on text they shouldn’t.",
-    "Away from work, I love exploring new places, trying new hobbies, and hiking out in Mother Nature. BBC World is my favorite TV channel, and Planet Earth with David Attenborough is my favorite show. It gives me an idea of what life is beyond the computer screen, and sometimes I add places from it to my bucket list.",
+    "Away from work, I love exploring new places, trying new hobbies, and hiking out in Mother Nature. For those who know me: yes, BBC Earth is still my favorite TV channel, and Planet Earth with David Attenborough is still my favorite show. It gives me an idea of what life is beyond the computer screen, and sometimes I add places from it to my bucket list.",
   ],
 };
 
