@@ -86,8 +86,8 @@ a:hover {
 /* Intro */
 .intro {
   display: grid;
-  grid-template-columns: 1fr 270px;
-  gap: 64px;
+  grid-template-columns: 1fr 370px;
+  gap: 56px;
   align-items: start;
   padding: 64px 0 104px;
 }
@@ -112,7 +112,7 @@ a:hover {
 }
 
 .photo {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 6px;
   background: var(--accent);
@@ -267,7 +267,8 @@ a:hover {
     padding: 24px 0 64px;
   }
   .photo {
-    width: 240px;
+    width: 100%;
+    max-width: 380px;
     grid-row: 1;
   }
   .interests {
