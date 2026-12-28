@@ -14,6 +14,10 @@ export default function HomePage() {
           {rest.map((text) => (
             <p key={text}>{text}</p>
           ))}
+          <p>
+            {writing.text} <a href={writing.places[0].href}>{writing.places[0].label}</a> and{" "}
+            <a href={writing.places[1].href}>{writing.places[1].label}</a>.
+          </p>
           <p className="links">
             <Link href="/cv/">CV</Link>
             {links.map((link) => (
@@ -49,14 +53,6 @@ export default function HomePage() {
       <section className="block" id="projects">
         <h2>Projects</h2>
         <Projects />
-      </section>
-
-      <section className="block" id="writing">
-        <h2>Writing</h2>
-        <p className="summary">
-          {writing.text} <a href={writing.places[0].href}>{writing.places[0].label}</a> and{" "}
-          <a href={writing.places[1].href}>{writing.places[1].label}</a>.
-        </p>
       </section>
 
       <footer className="foot">
